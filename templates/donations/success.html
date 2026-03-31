@@ -1,0 +1,12 @@
+{% extends "donations/base.html" %}
+
+{% block title %}Donation Successful - Food Donation Hub{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 100px auto; text-align: center;">
+    <h2>✅ Donation Submitted Successfully!</h2>
+    <p>Thank you for your generous donation. Your submission is now pending approval.</p>
+    <a href="{% url 'donate' %}" class="btn-back">Make Another Donation</a>
+    <a href="{% url 'donations_list' %}" class="btn-back" style="background: #3498db; margin-left: 10px;">View All Donations</a>
+</div>
+{% endblock %}

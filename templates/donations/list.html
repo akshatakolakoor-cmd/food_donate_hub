@@ -1,0 +1,30 @@
+{% extends "donations/base.html" %}
+
+{% block title %}All Donations - Food Donation Hub{% endblock %}
+
+{% block content %}
+<a href="{% url 'donate' %}" class="btn-back">➕ New Donation</a>
+
+<h2>All Food Donations</h2>
+
+{% if donations %}
+    <div class="grid">
+        {% for donation in donations %}
+            <div class="card">
+                <h3>{{ donation.food }}</h3>
+                <p><strong>Quantity:</strong> {{ donation.qty }}</p>
+                <p><strong>Location:</strong> {{ donation.location }}</p>
+                <p><strong>Time:</strong> {{ donation.time|date:"M d, Y H:i" }}</p>
+                <p><strong>Status:</strong> <span class="badge {{ donation.status }}">{{ donation.status }}</span></p>
+                {% if donation.image %}
+                    <img src="{{ donation.image.url }}" alt="{{ donation.food }}">
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card" style="text-align: center;">
+        <p>No donations yet. <a href="{% url 'donate' %}">Create one now!</a></p>
+    </div>
+{% endif %}
+{% endblock %}

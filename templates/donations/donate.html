@@ -1,0 +1,32 @@
+{% extends "donations/base.html" %}
+
+{% block title %}Donate Food - Food Donation Hub{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 420px; margin: 50px auto;">
+    <h2>Donate Food</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="food" placeholder="Food Name" required>
+        <input type="text" name="qty" placeholder="Quantity (eg: 5 kg)" required>
+        <input type="datetime-local" name="time" required>
+        <input type="text" name="location" placeholder="Pickup Location" required>
+        <input type="file" name="image" accept="image/*" onchange="previewImage(this)" required>
+        <img id="preview" style="display: none;">
+        <button type="submit">Submit Donation</button>
+    </form>
+    <a href="{% url 'donations_list' %}" class="btn-back">View Donations</a>
+</div>
+
+<script>
+    function previewImage(input) {
+        let img = document.getElementById("preview");
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            img.src = e.target.result;
+            img.style.display = "block";
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+</script>
+{% endblock %}
